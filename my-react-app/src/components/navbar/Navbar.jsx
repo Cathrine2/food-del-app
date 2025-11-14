@@ -1,15 +1,19 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import "../navbar/Nav.css";
 import { assets } from "../../assets/assets.js";
 import { Link } from "react-router-dom";
+import { StoreContext } from "../../context/StoreContext.jsx";
 
-export default function Navbar({setShowLogIn}) {
-
+export default function Navbar({ setShowLogIn }) {
   const [menu, setMenu] = useState("menu");
+
+  const { getTotalCartAmount } = useContext(StoreContext);
 
   return (
     <div className="navbar">
-      <Link to="/"><img src={assets.logo} alt="" className="logo" /></Link> 
+      <Link to="/">
+        <img src={assets.logo} alt="" className="logo" />
+      </Link>
       <ul className="navbar-menu">
         <Link
           to="/"
@@ -46,7 +50,7 @@ export default function Navbar({setShowLogIn}) {
           <Link to="/cart">
             <img src={assets.basket_icon} alt="" />
           </Link>
-          <div className="dot"></div>
+          <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
         </div>
         <button onClick={() => setShowLogIn(true)}>Sign in</button>
       </div>
